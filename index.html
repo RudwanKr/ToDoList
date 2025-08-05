@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <dialog id="confirmDialog">
+            <p>Are you sure you want to delete this task?</p>
+            <div class="dialog-buttons">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+        </dialog>
+        <header>
+            <div class="header-info">
+                <h1 class="title">To Do List</h1>
+                <p>Add your tasks easily</p>
+            </div>
+            <img src="logo.png" alt="">
+        </header>
+        <div class="form" action="">
+            <div class="section1">
+                <div class="choosed-color"></div>
+                <input type="text" name="task-title" id="task-title-input" placeholder="What is your next task?">
+            </div>
+            <div class="section2">
+                <i class="color-btn fa-solid fa-palette" id="color-btn"><div class="color-box">
+                    <div class="color c1" data-color = "#ff4747"></div>
+                    <div class="color c2" data-color = "#4d4dff"></div>
+                    <div class="color c3" data-color = "#faa209"></div>
+                    <div class="color c4" data-color = "#1ea31e"></div>
+                    <div class="color c5" data-color = "#c9c90b"></div>
+                    <div class="color c6" data-color = "#800080"></div>
+                    <div class="color c7" data-color = "#2f2f2f"></div>
+                    <div class="color c8" data-color = "#704e1d"></div>
+                    <div class="color c9" data-color = "#e140a1"></div>
+                </div></i>
+                <button class="add-task">Add<i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div class="form">
+        <ul class="all-tasks" id="all-tasks">
+            
+        </ul>
+    </div>
+
+    <script src="dist/src/index.js"></script>
+
+</body>
+</html>

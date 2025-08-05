@@ -1,0 +1,368 @@
+:root {
+    --main-color--: #b78aff;
+    --second-color--: #f6f4ff;
+    --third-color--: #9823f8;
+    --red--: #ff4747;
+    --pink--: #e140a1;
+    --brown--: #704e1d;
+    --black--: #2f2f2f;
+    --yellow--: #e4da17;
+    --green--: #1ea31e;
+    --orange--: #faa209;
+    --purple--: #800080;
+    --blue--: #4d4dff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--gap--2--);
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-image: url("bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.container {
+    box-sizing: border-box;
+    background-color: var(--main-color--);
+    width: 700px;
+    height: fit-content;
+    margin: 10px;
+    padding: 20px 40px;
+    border-radius: 20px;
+    margin: 5vh auto;
+    max-height: 90vh;
+    min-height: 320px;
+    overflow: auto;
+    scrollbar-width: none;
+    outline: 7px solid #6336AB;
+    box-shadow: inset 5px 5px 15px rgba(0,0,0,0.4);
+}
+
+header {
+    color: var(--second-color--);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    > img {
+        height: 100px;
+        border-radius: 20px;
+        box-shadow: 5px 5px 10px rgba(0,0,0,0.2);
+    }
+}
+
+.form {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 50px;
+    margin: 25px auto;
+    width: 100%;
+    padding: 0 15px;
+    border-radius: 15px;
+    background-color: var(--second-color--);
+    box-shadow: inset 5px 5px 10px rgba(0,0,0,0.2);
+}
+
+.section1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.choosed-color,.choosed-color-edit {
+    width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    background-color: var(--red--);
+}
+#task-title-input ,.edit-title-input{
+    background-color: var(--second-color--);
+    border: none;
+    font-size: 16px;
+    width: 445px;
+    color: rgb(87, 87, 87);
+    font-weight: 600;
+}
+
+#task-title-input::placeholder {
+    color: rgb(165, 165, 165);
+}
+
+#task-title-input:focus, .edit-title-input:focus {
+    outline: none;
+}
+
+.form:has(#task-title-input:focus) {
+    outline: 3px solid var(--third-color--);
+}
+
+.section2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--third-color--);
+}
+
+.add-task,.save-edit-btn {
+    background-color: var(--third-color--);
+    color: var(--second-color--);
+    border-radius: 15px;
+    border: none;
+    outline: none;
+    display: flex;
+    padding: 5px 10px;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.color-btn, .options {
+    transition: 0.3s;
+    font-size: 20px;
+    position: relative;
+    cursor: pointer;
+}
+
+.color-btn {
+    color: var(--third-color--);
+}
+
+.color-box {
+    position: absolute;
+    top: 100%;
+    left: 100%;
+    transform: translateX(-100%);
+    background: var(--second-color--);
+    padding: 10px;
+    width: fit-content;
+    width: fit-content;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 10;
+    display: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.color-box.show {
+    display: grid;
+}
+
+.color {
+    width: 35px;
+    height: 35px;
+    border-radius: 5px;
+    transition: filter 0.2s;
+}
+
+.c1 {
+    background-color: var(--red--);
+}
+.c2 {
+    background-color: var(--blue--);
+}
+.c3 {
+    background-color: var(--orange--);
+}
+.c4 {
+    background-color: var(--green--);
+}
+.c5 {
+    background-color: var(--yellow--);
+}
+.c6 {
+    background-color: var(--purple--);
+}
+.c7 {
+    background-color: var(--black--);
+}
+.c8 {
+    background-color: var(--brown--);
+}
+.c9 {
+    background-color: var(--pink--);
+}
+
+.color:hover {
+    filter: brightness(80%);
+}
+
+.options-box {
+    position: absolute;
+    top: 100%;
+    left: 100%;
+    transform: translate(-86%,10%);
+    background: var(--second-color--);
+    padding: 10px;
+    width: fit-content;
+    width: fit-content;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 10;
+    display: none;
+    gap: 10px;
+    > button {
+        background-color: transparent;
+        border: none;
+        font-size: large;
+        width: 40px;
+        transition: filter 0.3s;
+        cursor: pointer;
+    }
+    > .delete-task {
+        color: rgb(199, 18, 18);
+    }
+    > .edit-task {
+        color: var(--third-color--);
+    }
+    > button:hover {
+        filter: brightness(80%);
+    }
+}
+
+
+.options-box.show {
+    display: flex;
+}
+
+.all-tasks {
+    list-style: none;
+    margin: 10px;
+    /* background-color: #fff; */
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px 0 20px;
+    height: 50px;
+    border-radius: 15px;
+    color: var(--second-color--);
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+    > .info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    > p {
+        font-size: 16px !important;
+        font-weight: 600;
+    }
+}
+
+.task.editing {
+    box-shadow: inset 5px 5px 10px rgba(0,0,0,0.2);
+    background-color: var(--second-color--);
+    color: #2f2f2f;
+}
+
+.options {
+    padding: 3px;
+    margin-left: -3px;
+}
+
+.checked {
+    background-color: rgb(116, 116, 116);
+    color: rgb(169, 169, 169);
+    > .task-title {
+        text-decoration: line-through;
+    }
+}
+
+.circle-checkbox input {
+    display: none;
+}
+
+.circle-checkbox .checkmark {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%; 
+    border: 2px solid var(--second-color--);
+    background-color: rgba(255, 255, 255, 0.5);
+    margin-right: 8px;
+    vertical-align: middle;
+    position: relative;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.circle-checkbox input:checked + .checkmark {
+    background-color: rgb(169, 169, 169);
+    border-color: rgb(169, 169, 169);
+}
+
+.circle-checkbox input:checked + .checkmark::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 7px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+#confirmDialog {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%,-20%);
+    padding: 20px;
+    background-color: var(--third-color--);
+    border: none;
+    border-radius: 15px;
+    color: var(--second-color--);
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+    overflow: hidden;
+    font-size: 18px;
+}
+
+#yesBtn, #noBtn {
+    padding: 10px 20px;
+    width: 70px;
+    border: none;
+    border-radius: 7px;
+    color: var(--second-color--);
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.dialog-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 20px auto 0;
+    position: relative;
+    left: 55%;
+    transform: translateX(-30%);
+}
+
+#yesBtn:hover, #noBtn:hover {
+    filter: brightness(80%);
+}
+
+#noBtn {
+    background-color: var(--blue--);
+}
+
+#yesBtn {
+    background-color: var(--red--);
+}
